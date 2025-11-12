@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #2c3e50;
+            color: #fff;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 { margin: 0; }
+        .btn {
+            background: #3498db;
+            color: #fff;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .btn:hover {
+            background: #2980b9;
+        }
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        table th {
+            background: #34495e;
+            color: #fff;
+        }
+        .action-btn {
+            padding: 6px 10px;
+            margin-right: 5px;
+            border-radius: 4px;
+            text-decoration: none;
+            color: white;
+        }
+        .edit { background: #27ae60; }
+        .delete { background: #e74c3c; }
+        .logout-btn {
+            background: #e84393;
+        }
+        .add-btn {
+            background: #8e44ad;
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Admin Panel</h1>
+    <div>
+        <a href="/adduser" class="btn add-btn">Add User</a>
+        <a href="/login" class="btn logout-btn" onclick='return confirm("Are you sure?");'>Logout</a>
+    </div>
+</header>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    {% for i in data %}
+    <tr>
+        <td>{{i.id}}</td>
+        <td>{{i.username}}</td>
+        <td>{{i.email}}</td>
+        <td>
+            {% if i.is_active %}
+                <span style="color:green;font-weight:bold;">Active</span>
+            {% else %}
+                <span style="color:red;font-weight:bold;">Deactive</span>
+            {% endif %}
+        </td>
+        <td>
+            <a href="{% url 'block' i.id %}" class="action-btn edit">
+                {% if i.is_active %}
+                block
+                
+                {%else%}
+                Unblock
+                {%endif%}
+            </a>
+            
+                <a href="{% url 'edit' i.id %}" class="action-btn edit" style="background:#2ecc71;">Edit</a>
+            
+            <a href="/delete/{{i.id}}" class="action-btn delete" onclick="return confirm('Are you sure?');">Delete</a>
+
+        </td>
+    </tr>
+{% endfor %}
+</table>
+
+</body>
+</html>
